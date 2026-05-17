@@ -112,7 +112,7 @@ const useStore = create<OneallState>()(
         projects: state.projects.map(p => p.id === id ? { ...p, name: newName } : p)
       })),
     }),
-    { name: 'oneall-storage-v17' }
+    { name: 'oneall-storage-v19' }
   )
 );
 
@@ -146,7 +146,7 @@ const MarkdownRenderer = ({ content, onCopy }: { content: string, onCopy: () => 
       const fileName = fileMatch ? fileMatch[1].trim() : (match ? match[1] : 'code');
 
       return !inline && match ? (
-        <div className="rounded-2xl md:rounded-3xl overflow-hidden my-8 md:my-10 border border-white/10 shadow-2xl bg-black group relative">
+        <div className="rounded-2xl md:rounded-3xl overflow-hidden my-8 md:my-10 border border-white/10 shadow-2xl bg-black group relative w-full max-w-full">
           <div className="bg-[#111] px-4 md:px-6 py-3 md:py-4 text-[9px] md:text-[11px] font-black uppercase tracking-[0.3em] flex items-center justify-between border-b border-white/5 text-white/40">
             <div className="flex items-center gap-4">
                <div className="flex gap-1.5 md:gap-2">
@@ -166,25 +166,25 @@ const MarkdownRenderer = ({ content, onCopy }: { content: string, onCopy: () => 
               <Copy size={14} />
             </button>
           </div>
-          <SyntaxHighlighter style={vscDarkPlus as Record<string, React.CSSProperties>} language={match[1]} PreTag="div" customStyle={{ margin: 0, background: 'transparent', padding: '1.5rem', fontSize: '13px', lineHeight: '1.6', fontFamily: 'JetBrains Mono, monospace' }}>
+          <SyntaxHighlighter style={vscDarkPlus as Record<string, React.CSSProperties>} language={match[1]} PreTag="div" customStyle={{ margin: 0, background: 'transparent', padding: '1.5rem', fontSize: '13px', lineHeight: '1.6', fontFamily: 'JetBrains Mono, monospace', overflowX: 'auto' }}>
             {codeString}
           </SyntaxHighlighter>
         </div>
-      ) : <code className="px-1.5 py-0.5 rounded text-[12px] md:text-[14px] border font-mono bg-white/10 border-white/5 text-blue-300" {...props}>{children}</code>;
+      ) : <code className="px-1.5 py-0.5 rounded text-[12px] md:text-[14px] border font-mono bg-white/10 border-white/5 text-blue-300 break-words" {...props}>{children}</code>;
     },
-    h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h1 className="text-3xl md:text-4xl font-bold tracking-tight mt-10 mb-6 text-white" {...props} />,
-    h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h2 className="text-2xl md:text-3xl font-medium tracking-tighter mb-6 md:mb-8 border-b pb-4 text-white border-white/5" {...props} />,
-    h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h3 className="text-xs md:text-sm font-bold mt-8 md:mt-10 mb-4 uppercase tracking-[0.2em] text-blue-400" {...props} />,
-    p: (props: React.HTMLAttributes<HTMLParagraphElement>) => <p className="text-[14px] md:text-[16px] leading-relaxed mb-6 font-light text-white/80" {...props} />,
-    li: (props: React.LiHTMLAttributes<HTMLLIElement>) => <li className="text-[14px] md:text-[16px] mb-3 md:mb-4 list-disc ml-6 font-light text-white/70 marker:text-blue-500" {...props} />,
+    h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h1 className="text-3xl md:text-4xl font-bold tracking-tight mt-10 mb-6 text-white break-words" {...props} />,
+    h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h2 className="text-2xl md:text-3xl font-medium tracking-tighter mb-6 md:mb-8 border-b pb-4 text-white border-white/5 break-words" {...props} />,
+    h3: (props: React.HTMLAttributes<HTMLHeadingElement>) => <h3 className="text-xs md:text-sm font-bold mt-8 md:mt-10 mb-4 uppercase tracking-[0.2em] text-blue-400 break-words" {...props} />,
+    p: (props: React.HTMLAttributes<HTMLParagraphElement>) => <p className="text-[14px] md:text-[16px] leading-relaxed mb-6 font-light text-white/80 break-words" {...props} />,
+    li: (props: React.LiHTMLAttributes<HTMLLIElement>) => <li className="text-[14px] md:text-[16px] mb-3 md:mb-4 list-disc ml-6 font-light text-white/70 marker:text-blue-500 break-words" {...props} />,
     strong: (props: React.HTMLAttributes<HTMLElement>) => <strong className="font-semibold text-white/95" {...props} />,
-    table: (props: React.TableHTMLAttributes<HTMLTableElement>) => <div className="overflow-x-auto my-6 md:my-8 border rounded-2xl border-white/10"><table className="w-full text-left border-collapse min-w-[600px]" {...props} /></div>,
+    table: (props: React.TableHTMLAttributes<HTMLTableElement>) => <div className="overflow-x-auto my-6 md:my-8 border rounded-2xl border-white/10 w-full"><table className="w-full text-left border-collapse min-w-[600px]" {...props} /></div>,
     th: (props: React.ThHTMLAttributes<HTMLTableHeaderCellElement>) => <th className="px-4 md:px-6 py-3 md:py-4 font-semibold text-[10px] md:text-xs uppercase tracking-wider border-b bg-white/5 text-white/80 border-white/10" {...props} />,
     td: (props: React.TdHTMLAttributes<HTMLTableDataCellElement>) => <td className="px-4 md:px-6 py-3 md:py-4 text-xs md:text-sm border-b font-light text-white/50 border-white/5" {...props} />
   };
 
   return (
-    <div className="prose prose-invert max-w-none w-full pb-20">
+    <div className="prose prose-invert max-w-none w-full pb-20 overflow-wrap-anywhere break-words">
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
         {content}
       </ReactMarkdown>
@@ -257,7 +257,7 @@ const Workspace = () => {
   const terminalRef = useRef<HTMLDivElement>(null);
   const isResizing = useRef(false);
 
-  // Top Right Prompt Popover State
+  // Spotlight Mission Modal State
   const [isPromptOpen, setIsPromptOpen] = useState(false);
   
   // Mobile Tab State
@@ -304,7 +304,7 @@ const Workspace = () => {
     };
     setNodes((nds) => [...nds, newNode]);
     addLog(`Entity [${role}] deployed to neural grid.`);
-    if (window.innerWidth < 768) toggleSidebar(); // auto-close sidebar on mobile
+    if (window.innerWidth < 768 && isSidebarOpen) toggleSidebar(); 
   };
 
   const onConnect = useCallback((params: Connection) => {
@@ -329,7 +329,11 @@ const Workspace = () => {
 
   // -- 1000% INTELLIGENCE DEEP CHAIN EXECUTION --
   const runSwarm = async () => {
-    if (isRunning || nodes.length === 0 || !objective) return;
+    if (isRunning || nodes.length === 0 || !objective) {
+      if (!objective) showToast("Please Declare Mission Objective first.");
+      if (nodes.length === 0) showToast("Please deploy an Agent first.");
+      return;
+    }
     setIsRunning(true);
     setActiveTab('workflow');
     setIsPromptOpen(false);
@@ -489,7 +493,6 @@ const Workspace = () => {
       setOnboardingStep(2);
     } else if (onboardingStep === 2 && selectedModel) {
       setOnboardingStep(3);
-      addLog(`Operator [${userName}] authenticated. Model preference registered.`);
       setTimeout(() => {
         setHasCompletedOnboarding(true);
       }, 1500);
@@ -497,50 +500,45 @@ const Workspace = () => {
   };
 
   // ==========================================
-  // HISTORY MODAL DROPDOWN LOGIC
-  // ==========================================
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [editName, setEditName] = useState("");
-
-  // ==========================================
-  // RENDER: PURE BLACK ONBOARDING
+  // RENDER: PURE BLACK ONBOARDING (MOBILE FIXED)
   // ==========================================
   if (!hasCompletedOnboarding) {
     return (
-      <main className="flex min-h-screen w-screen bg-[#000] flex-col items-center justify-center p-6 text-white font-sans selection:bg-white/20">
+      <main className="flex min-h-[100dvh] w-full max-w-[100vw] bg-[#000] flex-col items-center justify-center p-6 text-white font-sans selection:bg-white/20 overflow-x-hidden">
         <div className="z-10 flex flex-col items-center w-full max-w-4xl animate-in fade-in slide-in-from-bottom-8 duration-1000">
           
           {onboardingStep === 3 ? (
-             <div className="flex flex-col items-center animate-in zoom-in duration-500 py-20 text-center">
+             <div className="flex flex-col items-center animate-in zoom-in duration-500 py-20 text-center w-full">
                <CheckCircle2 size={64} className="text-blue-500 mb-6" />
                <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-4">Welcome, {userName}</h2>
                <p className="text-white/40 text-lg font-light tracking-widest uppercase">Initializing Neural Grid...</p>
              </div>
           ) : (
              <>
-               <div className="w-16 h-16 bg-white rounded-3xl flex items-center justify-center shadow-[0_0_50px_rgba(255,255,255,0.1)] mb-8">
+               <div className="w-16 h-16 bg-white rounded-3xl flex items-center justify-center shadow-[0_0_50px_rgba(255,255,255,0.1)] mb-8 shrink-0">
                   <div className="w-4 h-4 bg-black rounded-full" />
                </div>
                
                {onboardingStep === 0 && (
-                 <>
-                   <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter mb-12 text-center">
+                 <div className="w-full flex flex-col items-center">
+                   <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tighter mb-12 text-center break-words w-full">
                     Welcome to <span className="font-light opacity-50">ONEALL</span>
                    </h1>
-                   <form onSubmit={handleNextStep} className="w-full max-w-md relative flex items-center bg-[#111] border border-white/10 rounded-full p-2 focus-within:border-white/50 transition-all shadow-xl">
-                     <UserCircle size={22} className="text-white/20 ml-4 absolute pointer-events-none" />
-                     <input 
-                       value={userName} onChange={e => setUserName(e.target.value)} 
-                       className="flex-grow bg-transparent pl-12 pr-4 py-3 md:py-4 text-base md:text-lg text-white outline-none placeholder:text-white/20 font-light" 
-                       placeholder="Enter your good name..." autoFocus 
-                     />
-                     <button type="submit" disabled={!userName.trim()} className="px-6 md:px-8 py-3 bg-white text-black text-xs md:text-sm font-bold uppercase tracking-widest rounded-full flex items-center justify-center hover:bg-gray-200 disabled:opacity-20 transition-all active:scale-95">
+                   {/* MOBILE OPTIMIZED FORM */}
+                   <form onSubmit={handleNextStep} className="w-full max-w-sm flex flex-col sm:flex-row items-center gap-4 transition-all">
+                     <div className="relative w-full flex items-center bg-[#111] border border-white/10 rounded-[2rem] p-2 focus-within:border-white/50 shadow-xl">
+                        <UserCircle size={22} className="text-white/20 ml-4 absolute pointer-events-none" />
+                        <input 
+                          value={userName} onChange={e => setUserName(e.target.value)} 
+                          className="w-full bg-transparent pl-12 pr-4 py-3 md:py-4 text-base md:text-lg text-white outline-none placeholder:text-white/20 font-light" 
+                          placeholder="Enter your good name..." autoFocus 
+                        />
+                     </div>
+                     <button type="submit" disabled={!userName.trim()} className="w-full sm:w-auto px-8 py-4 md:py-5 bg-white text-black text-sm font-bold uppercase tracking-widest rounded-[2rem] flex items-center justify-center hover:bg-gray-200 disabled:opacity-20 transition-all active:scale-95 shrink-0">
                        Next <ArrowRight size={16} className="ml-2"/>
                      </button>
                    </form>
-                 </>
+                 </div>
                )}
 
                {onboardingStep === 1 && (
@@ -557,7 +555,7 @@ const Workspace = () => {
                           </li>
                           <li className="flex items-start gap-4">
                             <CheckCircle2 size={18} className="text-blue-400 shrink-0 mt-0.5" />
-                            <span className="text-sm text-white/70 font-light leading-relaxed">Provide highly explicit and technical objectives in the top-right prompt terminal.</span>
+                            <span className="text-sm text-white/70 font-light leading-relaxed">Provide highly explicit and technical objectives in the Spotlight Mission terminal.</span>
                           </li>
                         </ul>
                       </div>
@@ -577,7 +575,7 @@ const Workspace = () => {
                       </div>
                    </div>
 
-                   <button onClick={handleNextStep} className="px-10 py-4 bg-white text-black text-sm font-bold uppercase tracking-widest rounded-full flex items-center justify-center hover:bg-gray-200 transition-all active:scale-95 shadow-xl">
+                   <button onClick={handleNextStep} className="w-full max-w-xs py-4 bg-white text-black text-sm font-bold uppercase tracking-widest rounded-[2rem] flex items-center justify-center hover:bg-gray-200 transition-all active:scale-95 shadow-xl">
                      I Acknowledge
                    </button>
                  </div>
@@ -609,11 +607,11 @@ const Workspace = () => {
                        </button>
                     </div>
 
-                    <div className="flex justify-center">
+                    <div className="flex justify-center w-full">
                       <button 
                         onClick={handleNextStep}
                         disabled={!selectedModel}
-                        className="px-10 py-4 bg-white text-black text-sm font-bold uppercase tracking-widest rounded-full flex items-center justify-center hover:bg-gray-200 disabled:opacity-20 transition-all active:scale-95 shadow-xl"
+                        className="w-full max-w-xs py-4 bg-white text-black text-sm font-bold uppercase tracking-widest rounded-[2rem] flex items-center justify-center hover:bg-gray-200 disabled:opacity-20 transition-all active:scale-95 shadow-xl"
                       >
                         Enter Workspace
                       </button>
@@ -627,39 +625,42 @@ const Workspace = () => {
     );
   }
 
+  // ==========================================
+  // RENDER: PRODUCTION IDE (MOBILE OPTIMIZED)
+  // ==========================================
   return (
-    <div className={`flex h-screen w-screen overflow-hidden relative font-sans transition-colors duration-500 ${isDark ? 'bg-[#000] text-white selection:bg-blue-500/30' : 'bg-[#f8f9fa] text-slate-900 selection:bg-blue-200'}`}>
+    <div className={`flex flex-col h-[100dvh] w-full max-w-[100vw] overflow-hidden relative font-sans transition-colors duration-500 ${isDark ? 'bg-[#000] text-white selection:bg-blue-500/30' : 'bg-[#f8f9fa] text-slate-900 selection:bg-blue-200'}`}>
       
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[999] animate-in slide-in-from-top-5 fade-out duration-300">
+        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[999] animate-in slide-in-from-top-5 fade-out duration-300 w-max max-w-[90vw]">
           <div className={`px-6 py-3 rounded-full backdrop-blur-3xl border shadow-2xl flex items-center gap-3 ${isDark ? 'bg-[#111]/90 border-white/10 shadow-[0_10px_40px_rgba(0,0,0,0.8)]' : 'bg-white/90 border-slate-200 shadow-[0_10px_40px_rgba(0,0,0,0.1)]'}`}>
-            <CheckCircle2 size={16} className={isDark ? "text-blue-400" : "text-blue-500"} />
-            <span className={`text-sm font-medium tracking-wide ${isDark ? 'text-white' : 'text-slate-800'}`}>{toast}</span>
+            <CheckCircle2 size={16} className={`shrink-0 ${isDark ? "text-blue-400" : "text-blue-500"}`} />
+            <span className={`text-xs md:text-sm font-medium tracking-wide truncate ${isDark ? 'text-white' : 'text-slate-800'}`}>{toast}</span>
           </div>
         </div>
       )}
 
       {/* 1. GLOBAL HEADER */}
-      <header className={`absolute top-0 left-0 w-full h-16 flex justify-between items-center px-4 md:px-6 z-50 border-b backdrop-blur-2xl transition-colors ${isDark ? 'border-white/5 bg-[#000]/80' : 'border-slate-200 bg-white/80'}`}>
+      <header className={`flex-none h-16 w-full flex justify-between items-center px-4 md:px-6 z-50 border-b backdrop-blur-2xl transition-colors ${isDark ? 'border-white/5 bg-[#000]/80' : 'border-slate-200 bg-white/80'}`}>
         
         {/* Header Left */}
-        <div className="flex items-center gap-4 md:gap-6">
+        <div className="flex items-center gap-3 md:gap-6">
           <button onClick={toggleSidebar} className={`p-2 rounded-lg transition-colors ${isDark ? 'text-white/40 hover:text-white bg-white/5 hover:bg-white/10' : 'text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200'}`} title="Toggle Sidebar">
-            {isSidebarOpen ? <PanelLeftClose size={20} /> : <PanelLeftOpen size={20} />}
+            <PanelLeftOpen size={20} />
           </button>
           <div className="flex items-center gap-3">
-             <div className={`w-8 h-8 rounded-[10px] flex items-center justify-center shadow-lg ${isDark ? 'bg-white' : 'bg-black'}`}>
+             <div className={`w-8 h-8 rounded-[10px] flex items-center justify-center shadow-lg shrink-0 ${isDark ? 'bg-white' : 'bg-black'}`}>
                 <div className={`w-2.5 h-2.5 rounded-full ${isDark ? 'bg-black' : 'bg-white'}`} />
              </div>
-             <span className="font-semibold tracking-tight text-lg md:text-xl uppercase hidden sm:block">ONEALL</span>
+             <span className="font-semibold tracking-tight text-lg md:text-xl uppercase hidden md:block">ONEALL</span>
           </div>
         </div>
         
         {/* Header Right - ACTION BUTTONS SECURELY DOCKED */}
-        <div className="flex items-center gap-3 md:gap-4">
+        <div className="flex items-center gap-2 md:gap-4 shrink-0">
            
-           {/* GLOBAL ACTION BUTTONS (Hidden on mobile to save space, accessible via sidebar/terminal) */}
+           {/* GLOBAL ACTION BUTTONS (Hidden on mobile to save space) */}
            <button onClick={handleSaveProject} className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border transition-all ${isDark ? 'text-white/60 hover:text-white border-white/10 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900 border-slate-300 hover:bg-slate-100 bg-white'}`}>
              <Save size={14} /> <span className="text-[10px] font-bold uppercase tracking-widest">Save</span>
            </button>
@@ -667,40 +668,17 @@ const Workspace = () => {
              <Download size={14} /> <span className="text-[10px] font-bold uppercase tracking-widest">PDF</span>
            </button>
 
-           {/* Prompt Input Modal (Top Right) */}
-           <div className="relative">
-              <button 
-                onClick={() => setIsPromptOpen(!isPromptOpen)} 
-                className={`flex items-center gap-2 px-3 md:px-4 py-2 rounded-full border transition-all 
-                  ${isPromptOpen || objective ? (isDark ? 'border-purple-500/50 bg-purple-500/10 text-purple-400' : 'border-purple-500 bg-purple-50 text-purple-600') : 
-                  (isDark ? 'border-white/10 bg-white/5 text-white/60 hover:text-white' : 'border-slate-300 bg-white text-slate-600 hover:text-slate-900')}`}
-              >
-                <TerminalSquare size={14} /> <span className="text-[10px] font-bold tracking-widest uppercase hidden sm:block">{objective ? 'Mission Set' : 'Declare Mission'}</span>
-              </button>
-              
-              {isPromptOpen && (
-                <div className={`absolute top-full right-0 mt-3 w-[90vw] sm:w-[350px] md:w-[450px] p-1 rounded-2xl backdrop-blur-3xl border shadow-2xl animate-in fade-in zoom-in-95 origin-top-right
-                  ${isDark ? 'bg-black/95 border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)]' : 'bg-white/95 border-slate-200 shadow-[0_20px_50px_rgba(0,0,0,0.1)]'}`}
-                >
-                  <div className={`p-4 border-b flex items-center justify-between ${isDark ? 'border-white/5' : 'border-slate-100'}`}>
-                    <span className={`text-[10px] font-bold uppercase tracking-widest ${isDark ? 'text-white/50' : 'text-slate-400'}`}>Global Objective</span>
-                    <button onClick={() => setIsPromptOpen(false)} className={`${isDark ? 'text-white/30 hover:text-white' : 'text-slate-400 hover:text-slate-900'}`}><X size={14}/></button>
-                  </div>
-                  <div className="p-4">
-                    <textarea 
-                      autoFocus
-                      value={objective} 
-                      onChange={e => setObjective(e.target.value)}
-                      placeholder="Describe your absolute mission objective in profound detail..."
-                      className={`w-full h-40 bg-transparent resize-none outline-none text-sm md:text-base font-light custom-scrollbar
-                        ${isDark ? 'text-white/90 placeholder:text-white/20' : 'text-slate-800 placeholder:text-slate-400'}`}
-                    />
-                  </div>
-                </div>
-              )}
-           </div>
-
-           {/* Ignite Button Moved to Top Header for Safety */}
+           {/* Spotlight Mission Button */}
+           <button 
+             onClick={() => setIsPromptOpen(true)} 
+             className={`flex items-center gap-2 px-3 md:px-4 py-2 rounded-full border transition-all 
+               ${objective ? (isDark ? 'border-purple-500/50 bg-purple-500/10 text-purple-400' : 'border-purple-500 bg-purple-50 text-purple-600') : 
+               (isDark ? 'border-white/10 bg-white/5 text-white/60 hover:text-white' : 'border-slate-300 bg-white text-slate-600 hover:text-slate-900')}`}
+           >
+             <TerminalSquare size={14} /> <span className="text-[10px] font-bold tracking-widest uppercase hidden sm:block">{objective ? 'Mission Set' : 'Declare Mission'}</span>
+           </button>
+           
+           {/* Ignite Button */}
            <button 
               onClick={runSwarm} 
               disabled={isRunning || nodes.length === 0 || !objective}
@@ -714,167 +692,201 @@ const Workspace = () => {
               <Play size={14} className={isRunning ? 'animate-pulse' : ''} /> <span className="hidden sm:block">{isRunning ? 'Executing' : 'Ignite'}</span>
             </button>
 
-           <div className={`hidden md:flex px-4 py-1.5 rounded-full border text-[9px] md:text-[10px] font-bold tracking-[0.2em] uppercase items-center gap-2 ${isDark ? 'border-blue-500/30 bg-blue-500/5 text-blue-400' : 'border-blue-300 bg-blue-50 text-blue-600'}`} title="Current Operator">
-              <div className={`w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? 'bg-blue-500' : 'bg-blue-600'}`} /> OP: {userName}
-           </div>
-           
            <button onClick={() => setSettingsOpen(true)} className={`p-2 transition-colors ${isDark ? 'text-white/40 hover:text-white' : 'text-slate-400 hover:text-slate-900'}`} title="System Settings"><Settings size={20} /></button>
         </div>
       </header>
 
-      {/* 2. SIDEBAR - Mobile Optimized Overlay */}
-      {isSidebarOpen && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 md:hidden" onClick={toggleSidebar} />
-      )}
-      <aside className={`absolute top-16 left-0 h-[calc(100vh-64px)] backdrop-blur-3xl border-r z-40 transition-transform duration-500 ease-in-out w-[85vw] md:w-80 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} ${isDark ? 'bg-[#050505]/95 border-white/5' : 'bg-[#fafafa]/95 border-slate-200 shadow-xl'}`}>
-        <div className="p-6 md:p-8 flex flex-col gap-10 h-full overflow-y-auto custom-scrollbar pb-24">
-          
-          <div className="md:hidden flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-            <span className={`font-bold tracking-widest uppercase text-xs ${isDark ? 'text-white/50' : 'text-slate-400'}`}>Menu</span>
-            <button onClick={toggleSidebar} className={`p-2 ${isDark ? 'text-white/50 hover:text-white' : 'text-slate-500 hover:text-slate-900'}`}><X size={18} /></button>
-          </div>
-
-          <div className="space-y-4">
-            <p className={`text-[10px] font-bold uppercase tracking-[0.3em] px-2 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Environment</p>
-            <button onClick={() => { if (window.innerWidth < 768) { setMobileTab('canvas'); toggleSidebar(); } }} className={`flex items-center gap-4 w-full px-4 py-3.5 rounded-2xl text-sm font-medium border shadow-xl ${isDark ? 'text-white/90 bg-white/10 border-white/5' : 'text-slate-800 bg-white border-slate-200'}`}><LayoutDashboard size={18} /> Neural Canvas</button>
-            <button onClick={() => { setHistoryOpen(true); if (window.innerWidth < 768) toggleSidebar(); }} className={`flex items-center gap-4 w-full px-4 py-3.5 rounded-2xl transition-all text-sm ${isDark ? 'text-white/40 hover:text-white hover:bg-white/5' : 'text-slate-500 hover:text-slate-900 hover:bg-white'}`} title="View saved architectures"><FolderClock size={18} /> Recent Projects</button>
-            <button onClick={() => { clearWorkspace(); if (window.innerWidth < 768) toggleSidebar(); }} className={`flex items-center gap-4 w-full px-4 py-3.5 rounded-2xl transition-all text-sm mt-2 border border-transparent ${isDark ? 'text-red-500/60 hover:text-red-500 hover:bg-red-500/10 hover:border-red-500/20' : 'text-red-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200'}`} title="Reset all nodes"><Trash2 size={18} /> Purge Environment</button>
-          </div>
-          
-          <div className="space-y-3">
-            <p className={`text-[10px] font-bold uppercase tracking-[0.3em] px-2 mb-4 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Deploy Entities (Click)</p>
-            
-            {['Researcher', 'Architect', 'Designer', 'Coder', 'Builder', 'Security'].map(role => {
-              const roleColors: Record<string, string> = { Researcher: isDark ? 'text-purple-400' : 'text-purple-600', Architect: isDark ? 'text-emerald-400' : 'text-emerald-600', Designer: isDark ? 'text-pink-400' : 'text-pink-600', Coder: isDark ? 'text-blue-400' : 'text-blue-600', Security: isDark ? 'text-orange-400' : 'text-orange-600', Builder: isDark ? 'text-indigo-400' : 'text-indigo-600' };
-              const hoverBorders: Record<string, string> = { Researcher: isDark ? 'hover:border-purple-500/40' : 'hover:border-purple-300', Architect: isDark ? 'hover:border-emerald-500/40' : 'hover:border-emerald-300', Designer: isDark ? 'hover:border-pink-500/40' : 'hover:border-pink-300', Coder: isDark ? 'hover:border-blue-500/40' : 'hover:border-blue-300', Security: isDark ? 'hover:border-orange-500/40' : 'hover:border-orange-300', Builder: isDark ? 'hover:border-indigo-500/40' : 'hover:border-indigo-300' };
-              return (
-                <button key={role} onClick={() => addAgent(role)} className={`flex items-center justify-between w-full px-4 py-4 rounded-2xl text-sm border transition-all group shadow-sm ${isDark ? `text-white/70 hover:text-white bg-[#0A0A0A] border-white/5 ${hoverBorders[role]}` : `text-slate-600 hover:text-slate-900 bg-white border-slate-200 ${hoverBorders[role]}`}`} title={`Deploys a ${role} Agent`}>
-                  <div className="flex items-center gap-4">
-                    {role === 'Researcher' && <Search size={18} className={roleColors.Researcher} />}
-                    {role === 'Architect' && <Database size={18} className={roleColors.Architect} />}
-                    {role === 'Designer' && <Paintbrush size={18} className={roleColors.Designer} />}
-                    {role === 'Coder' && <Code2 size={18} className={roleColors.Coder} />}
-                    {role === 'Builder' && <Hammer size={18} className={roleColors.Builder} />}
-                    {role === 'Security' && <ShieldCheck size={18} className={roleColors.Security} />}
-                    <span className="font-medium">{role}</span>
-                  </div>
-                  <Plus size={16} className={`opacity-0 md:group-hover:opacity-100 ${roleColors[role]} transition-opacity`} />
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </aside>
-
-      {/* 3. MAIN WORKSPACE */}
-      <div className={`flex-grow h-full flex flex-col transition-all duration-500 ${isSidebarOpen ? 'md:ml-80' : 'ml-0'}`}>
-        
-        {/* MOBILE VIEW TOGGLE TABS (Hidden on Desktop) */}
-        <div className={`md:hidden w-full pt-16 flex border-b shrink-0 z-20 ${isDark ? 'bg-[#0A0A0A] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
-           <button onClick={() => setMobileTab('canvas')} className={`flex-1 py-3.5 text-[10px] font-bold tracking-[0.2em] uppercase border-b-2 transition-all ${mobileTab === 'canvas' ? (isDark ? 'border-blue-500 text-blue-400 bg-blue-500/10' : 'border-blue-600 text-blue-600 bg-blue-50') : (isDark ? 'border-transparent text-gray-500 bg-transparent' : 'border-transparent text-slate-400 bg-transparent')}`}>Playground</button>
-           <button onClick={() => setMobileTab('terminal')} className={`flex-1 py-3.5 text-[10px] font-bold tracking-[0.2em] uppercase border-b-2 transition-all ${mobileTab === 'terminal' ? (isDark ? 'border-purple-500 text-purple-400 bg-purple-500/10' : 'border-purple-600 text-purple-600 bg-purple-50') : (isDark ? 'border-transparent text-gray-500 bg-transparent' : 'border-transparent text-slate-400 bg-transparent')}`}>Terminal</button>
-        </div>
-
-        {/* REACT FLOW CANVAS */}
-        <div className={`flex-grow relative md:pt-16 ${mobileTab === 'terminal' ? 'hidden md:block' : 'block'} ${isDark ? 'bg-[#030303]' : 'bg-[#f4f4f5]'}`}>
-          <ReactFlow 
-            nodes={nodes} 
-            edges={edges} 
-            onNodesChange={onNodesChange} 
-            onEdgesChange={onEdgesChange} 
-            onConnect={onConnect} 
-            nodeTypes={nodeTypes} 
-            fitView
-          >
-            <Background variant={BackgroundVariant.Dots} gap={30} color={isDark ? "#ffffff0A" : "#00000010"} />
-            <Controls className={`liquid-controls ${isDark ? 'dark-controls' : 'light-controls'}`} />
-          </ReactFlow>
-        </div>
-
-        {/* 60FPS RESIZER BAR (Hidden on Mobile) */}
-        <div 
-          onMouseDown={startResizing}
-          className={`h-1.5 w-full cursor-ns-resize transition-colors z-50 relative shrink-0 hidden md:block ${isDark ? 'bg-white/5 hover:bg-blue-500/50' : 'bg-slate-200 hover:bg-blue-400'}`}
-        />
-
-        {/* DRAGGABLE TERMINAL PANE */}
-        <div 
-          ref={terminalRef}
-          className={`backdrop-blur-4xl border-t flex flex-col relative z-40 shrink-0 mobile-terminal-override
-            ${isTerminalCollapsed ? 'md:h-[50px] transition-all duration-500' : ''}
-            ${mobileTab === 'canvas' ? 'hidden md:flex' : 'flex'}
-            ${isDark ? 'bg-[#0A0A0A]/95 border-white/10 shadow-[0_-30px_100px_rgba(0,0,0,0.8)]' : 'bg-white/95 border-slate-200 shadow-[0_-30px_100px_rgba(0,0,0,0.1)]'}`}
-        >
-          {/* Controls Bar - ONLY Tabs & Local Actions now */}
-          <div className={`flex items-center justify-between px-2 md:px-6 border-b shrink-0 h-[50px] ${isDark ? 'bg-[#000]/60 border-white/5' : 'bg-slate-50 border-slate-200'}`}>
-            
-            {/* Agent Tabs */}
-            <div className="flex items-center overflow-x-auto scrollbar-hide flex-grow h-full mr-2 md:mr-4">
+      {/* SPOTLIGHT MISSION MODAL (Apple-grade Centered Popup) */}
+      {isPromptOpen && (
+        <div className="fixed inset-0 z-[200] flex items-start justify-center pt-[15vh] bg-black/60 backdrop-blur-md px-4">
+          <div className={`w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 border ${isDark ? 'bg-[#111] border-white/10' : 'bg-white border-slate-200'}`}>
+            <div className={`p-4 border-b flex justify-between items-center ${isDark ? 'border-white/5' : 'border-slate-100'}`}>
+               <span className={`text-xs font-bold uppercase tracking-widest ${isDark ? 'text-white/50' : 'text-slate-400'}`}>Global Directive</span>
+               <button onClick={() => setIsPromptOpen(false)} className={`p-1.5 rounded-full ${isDark ? 'hover:bg-white/10 text-white/50' : 'hover:bg-slate-100 text-slate-500'}`}><X size={16}/></button>
+            </div>
+            <textarea 
+               autoFocus
+               value={objective} 
+               onChange={e => setObjective(e.target.value)}
+               placeholder="Describe your absolute mission objective in profound detail..."
+               className={`w-full h-48 md:h-64 bg-transparent p-6 outline-none text-base md:text-lg font-light resize-none custom-scrollbar
+                 ${isDark ? 'text-white/90 placeholder:text-white/20' : 'text-slate-800 placeholder:text-slate-400'}`}
+            />
+            <div className={`p-4 border-t flex justify-end ${isDark ? 'border-white/5' : 'border-slate-100'}`}>
               <button 
-                onClick={() => setActiveTab('workflow')}
-                className={`h-full px-4 md:px-8 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 transition-all whitespace-nowrap
-                  ${activeTab === 'workflow' ? (isDark ? 'border-white text-white' : 'border-blue-600 text-blue-600') : (isDark ? 'border-transparent text-white/20 hover:text-white/50' : 'border-transparent text-slate-400 hover:text-slate-600')}
-                `}
+                onClick={() => setIsPromptOpen(false)} 
+                className={`px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest transition-all ${isDark ? 'bg-white text-black hover:bg-gray-200' : 'bg-slate-900 text-white hover:bg-slate-800'}`}
               >
-                System Logs
+                Set Mission
               </button>
-              {nodes.map((node: Node<CustomNodeData>) => {
-                const borderColors: Record<string, string> = { Researcher: isDark ? 'border-purple-500' : 'border-purple-600', Coder: isDark ? 'border-blue-500' : 'border-blue-600', Designer: isDark ? 'border-pink-500' : 'border-pink-600', Architect: isDark ? 'border-emerald-500' : 'border-emerald-600', Security: isDark ? 'border-orange-500' : 'border-orange-600', Builder: isDark ? 'border-indigo-500' : 'border-indigo-600' };
-                const textColors: Record<string, string> = { Researcher: isDark ? 'text-purple-400' : 'text-purple-600', Coder: isDark ? 'text-blue-400' : 'text-blue-600', Designer: isDark ? 'text-pink-400' : 'text-pink-600', Architect: isDark ? 'text-emerald-400' : 'text-emerald-600', Security: isDark ? 'text-orange-400' : 'text-orange-600', Builder: isDark ? 'text-indigo-400' : 'text-indigo-600' };
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 2. MAIN LAYOUT (Canvas + Terminal) */}
+      <div className="flex-1 flex w-full overflow-hidden relative">
+        
+        {/* Sidebar Overlay for Mobile */}
+        {isSidebarOpen && (
+          <div className="md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100]" onClick={toggleSidebar} />
+        )}
+
+        {/* SIDEBAR */}
+        <aside className={`fixed md:static inset-y-0 left-0 z-[105] md:z-0 h-[100dvh] md:h-full border-r transition-all duration-500 ease-in-out shrink-0
+          ${isDark ? 'bg-[#050505] border-white/5' : 'bg-[#fafafa] border-slate-200 shadow-xl'}
+          ${isSidebarOpen ? 'w-[85vw] md:w-80 translate-x-0' : 'w-[85vw] md:w-0 -translate-x-full md:translate-x-0 md:opacity-0 md:pointer-events-none md:border-none'}`}
+        >
+          <div className="p-6 md:p-8 flex flex-col gap-8 md:gap-10 h-full overflow-y-auto custom-scrollbar pb-24 md:pb-8 w-[85vw] md:w-80">
+            
+            <div className="md:hidden flex items-center justify-between pb-4 border-b border-white/10 mb-2">
+              <span className={`font-bold tracking-widest uppercase text-xs ${isDark ? 'text-white/50' : 'text-slate-400'}`}>Menu</span>
+              <button onClick={toggleSidebar} className={`p-2 ${isDark ? 'text-white/50 hover:text-white' : 'text-slate-500 hover:text-slate-900'}`}><X size={18} /></button>
+            </div>
+
+            <div className="space-y-4">
+              <p className={`text-[10px] font-bold uppercase tracking-[0.3em] px-2 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Environment</p>
+              <button onClick={() => { if (window.innerWidth < 768) { setMobileTab('canvas'); toggleSidebar(); } }} className={`flex items-center gap-4 w-full px-4 py-3.5 rounded-2xl text-sm font-medium border shadow-xl ${isDark ? 'text-white/90 bg-white/10 border-white/5' : 'text-slate-800 bg-white border-slate-200'}`}><LayoutDashboard size={18} /> Neural Canvas</button>
+              <button onClick={() => { setHistoryOpen(true); if (window.innerWidth < 768) toggleSidebar(); }} className={`flex items-center gap-4 w-full px-4 py-3.5 rounded-2xl transition-all text-sm ${isDark ? 'text-white/40 hover:text-white hover:bg-white/5' : 'text-slate-500 hover:text-slate-900 hover:bg-white'}`} title="View saved architectures"><FolderClock size={18} /> Recent Projects</button>
+              <button onClick={() => { clearWorkspace(); if (window.innerWidth < 768) toggleSidebar(); }} className={`flex items-center gap-4 w-full px-4 py-3.5 rounded-2xl transition-all text-sm mt-2 border border-transparent ${isDark ? 'text-red-500/60 hover:text-red-500 hover:bg-red-500/10 hover:border-red-500/20' : 'text-red-500 hover:text-red-600 hover:bg-red-50 hover:border-red-200'}`} title="Reset all nodes"><Trash2 size={18} /> Purge Environment</button>
+            </div>
+            
+            <div className="space-y-3">
+              <p className={`text-[10px] font-bold uppercase tracking-[0.3em] px-2 mb-4 ${isDark ? 'text-white/20' : 'text-slate-400'}`}>Deploy Entities (Click)</p>
+              
+              {['Researcher', 'Architect', 'Designer', 'Coder', 'Builder', 'Security'].map(role => {
+                const roleColors: Record<string, string> = { Researcher: isDark ? 'text-purple-400' : 'text-purple-600', Architect: isDark ? 'text-emerald-400' : 'text-emerald-600', Designer: isDark ? 'text-pink-400' : 'text-pink-600', Coder: isDark ? 'text-blue-400' : 'text-blue-600', Security: isDark ? 'text-orange-400' : 'text-orange-600', Builder: isDark ? 'text-indigo-400' : 'text-indigo-600' };
+                const hoverBorders: Record<string, string> = { Researcher: isDark ? 'hover:border-purple-500/40' : 'hover:border-purple-300', Architect: isDark ? 'hover:border-emerald-500/40' : 'hover:border-emerald-300', Designer: isDark ? 'hover:border-pink-500/40' : 'hover:border-pink-300', Coder: isDark ? 'hover:border-blue-500/40' : 'hover:border-blue-300', Security: isDark ? 'hover:border-orange-500/40' : 'hover:border-orange-300', Builder: isDark ? 'hover:border-indigo-500/40' : 'hover:border-indigo-300' };
                 return (
-                  <button 
-                    key={node.id} 
-                    onClick={() => setActiveTab(node.id)}
-                    className={`h-full px-4 md:px-8 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 transition-all whitespace-nowrap flex items-center gap-2 md:gap-3
-                      ${activeTab === node.id ? `${borderColors[node.data.role]} ${textColors[node.data.role]}` : (isDark ? 'border-transparent text-white/20 hover:text-white/50' : 'border-transparent text-slate-400 hover:text-slate-600')}
-                    `}
-                  >
-                    {activeTab === node.id && <ChevronRight size={12} className={textColors[node.data.role]} />}
-                    {node.data.label}
-                    {node.data.status === 'running' && <span className={`ml-1 w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? 'bg-white' : 'bg-blue-600'}`} />}
+                  <button key={role} onClick={() => addAgent(role)} className={`flex items-center justify-between w-full px-4 py-4 rounded-2xl text-sm border transition-all group shadow-sm ${isDark ? `text-white/70 hover:text-white bg-[#0A0A0A] border-white/5 ${hoverBorders[role]}` : `text-slate-600 hover:text-slate-900 bg-white border-slate-200 ${hoverBorders[role]}`}`} title={`Deploys a ${role} Agent`}>
+                    <div className="flex items-center gap-4">
+                      {role === 'Researcher' && <Search size={18} className={roleColors.Researcher} />}
+                      {role === 'Architect' && <Database size={18} className={roleColors.Architect} />}
+                      {role === 'Designer' && <Paintbrush size={18} className={roleColors.Designer} />}
+                      {role === 'Coder' && <Code2 size={18} className={roleColors.Coder} />}
+                      {role === 'Builder' && <Hammer size={18} className={roleColors.Builder} />}
+                      {role === 'Security' && <ShieldCheck size={18} className={roleColors.Security} />}
+                      <span className="font-medium">{role}</span>
+                    </div>
+                    <Plus size={16} className={`opacity-0 md:group-hover:opacity-100 ${roleColors[role]} transition-opacity`} />
                   </button>
-                );
+                )
               })}
             </div>
+          </div>
+        </aside>
 
-            {/* Right Side Terminal Actions (Mobile friendly) */}
-            <div className="flex items-center gap-2 md:gap-4 shrink-0 px-2 md:px-4">
-              <button onClick={() => setTerminalCollapsed(!isTerminalCollapsed)} className={`hidden md:block p-2 md:p-2.5 rounded-xl transition-all ${isDark ? 'text-white/30 hover:text-white hover:bg-white/10' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200'}`} title={isTerminalCollapsed ? "Expand Terminal" : "Collapse Terminal"}>
-                 {isTerminalCollapsed ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
-              </button>
-              <button onClick={exportPDF} className={`md:hidden flex items-center gap-2 p-2 rounded-lg transition-all border ${isDark ? 'text-white/60 hover:text-white border-white/10 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900 border-slate-300 hover:bg-slate-100 bg-white'}`} title="Export PDF">
-                <Download size={14} />
-              </button>
-            </div>
+        {/* WORKSPACE AREA */}
+        <main className="flex-1 flex flex-col min-w-0 overflow-hidden relative">
+          
+          {/* MOBILE VIEW TOGGLE TABS */}
+          <div className={`md:hidden flex-none w-full flex border-b shrink-0 z-20 ${isDark ? 'bg-[#0A0A0A] border-white/10' : 'bg-slate-50 border-slate-200'}`}>
+             <button onClick={() => setMobileTab('canvas')} className={`flex-1 py-3.5 text-[10px] font-bold tracking-[0.2em] uppercase border-b-2 transition-all ${mobileTab === 'canvas' ? (isDark ? 'border-blue-500 text-blue-400 bg-blue-500/10' : 'border-blue-600 text-blue-600 bg-blue-50') : (isDark ? 'border-transparent text-gray-500 bg-transparent' : 'border-transparent text-slate-400 bg-transparent')}`}>Playground</button>
+             <button onClick={() => setMobileTab('terminal')} className={`flex-1 py-3.5 text-[10px] font-bold tracking-[0.2em] uppercase border-b-2 transition-all ${mobileTab === 'terminal' ? (isDark ? 'border-purple-500 text-purple-400 bg-purple-500/10' : 'border-purple-600 text-purple-600 bg-purple-50') : (isDark ? 'border-transparent text-gray-500 bg-transparent' : 'border-transparent text-slate-400 bg-transparent')}`}>Terminal</button>
           </div>
 
-          {!isTerminalCollapsed && (
-            <div className={`flex-1 overflow-y-auto p-4 md:p-12 custom-scrollbar ${isDark ? 'bg-gradient-to-b from-[#050505]/50 to-transparent' : 'bg-white'}`}>
-              <div className="max-w-6xl mx-auto">
-                
-                {activeTab === 'workflow' ? (
-                  <div className={`font-mono text-[10px] md:text-sm space-y-3 pb-20 ${isDark ? 'opacity-60' : 'opacity-80'}`}>
-                    {logs.map((log, i) => (
-                      <div key={i} className={log.includes('completed') || log.includes('instantiated') ? (isDark ? 'text-blue-400' : 'text-blue-600') : log.includes('Awaiting') || log.includes('purged') ? (isDark ? 'text-white/40' : 'text-slate-400') : (isDark ? 'text-white/80' : 'text-slate-700')}>
-                        {log}
-                      </div>
-                    ))}
-                    {isRunning && <div className={`animate-pulse mt-6 font-bold tracking-widest uppercase text-[10px] flex items-center gap-3 ${isDark ? 'text-white' : 'text-blue-600'}`}><div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-white' : 'bg-blue-600'}`} /> Synchronizing contextual memory array...</div>}
-                  </div>
-                ) : !activeNodeData?.result ? (
-                  <div className={`h-full flex flex-col items-center justify-center gap-6 py-10 md:py-20 select-none ${isDark ? 'text-white/10' : 'text-slate-300'}`}>
-                    <TerminalSquare size={48} strokeWidth={1} />
-                    <p className="font-mono text-[10px] md:text-xs uppercase tracking-[0.4em] text-center px-4">Awaiting execution payload...</p>
-                  </div>
-                ) : (
-                  <div className={`animate-in fade-in slide-in-from-bottom-8 duration-1000 w-full overflow-x-hidden ${!isDark ? 'prose-light' : ''}`}>
-                    <MarkdownRenderer content={activeNodeData.result} onCopy={() => showToast("Code Copied!")} />
-                  </div>
-                )}
+          {/* REACT FLOW CANVAS */}
+          <div className={`flex-1 relative ${mobileTab === 'terminal' ? 'hidden md:block' : 'block'} ${isDark ? 'bg-[#030303]' : 'bg-[#f4f4f5]'}`}>
+            <ReactFlow 
+              nodes={nodes} 
+              edges={edges} 
+              onNodesChange={onNodesChange} 
+              onEdgesChange={onEdgesChange} 
+              onConnect={onConnect} 
+              nodeTypes={nodeTypes} 
+              fitView
+            >
+              <Background variant={BackgroundVariant.Dots} gap={30} color={isDark ? "#ffffff0A" : "#00000010"} />
+              <Controls className={`liquid-controls ${isDark ? 'dark-controls' : 'light-controls'}`} />
+            </ReactFlow>
+          </div>
+
+          {/* 60FPS RESIZER BAR (Desktop Only) */}
+          <div 
+            onMouseDown={startResizing}
+            className={`h-1.5 w-full cursor-ns-resize transition-colors z-50 relative shrink-0 hidden md:block ${isDark ? 'bg-white/5 hover:bg-blue-500/50' : 'bg-slate-200 hover:bg-blue-400'}`}
+          />
+
+          {/* DRAGGABLE TERMINAL PANE */}
+          <div 
+            ref={terminalRef}
+            className={`backdrop-blur-4xl flex flex-col relative z-40 shrink-0
+              ${isTerminalCollapsed ? 'md:h-[50px] transition-all duration-500' : ''}
+              ${mobileTab === 'canvas' ? 'hidden md:flex' : 'flex flex-1 md:flex-none'}
+              ${isDark ? 'bg-[#0A0A0A]/95 md:border-t border-white/10 shadow-[0_-30px_100px_rgba(0,0,0,0.8)]' : 'bg-white/95 md:border-t border-slate-200 shadow-[0_-30px_100px_rgba(0,0,0,0.1)]'}`}
+            style={{ height: window.innerWidth >= 768 && !isTerminalCollapsed ? '450px' : undefined }}
+          >
+            {/* Terminal Tabs Bar */}
+            <div className={`flex items-center justify-between px-2 md:px-6 border-b shrink-0 h-[50px] ${isDark ? 'bg-[#000]/60 border-white/5' : 'bg-slate-50 border-slate-200'}`}>
+              
+              <div className="flex-1 min-w-0 overflow-x-auto scrollbar-hide flex items-center h-full mr-2 md:mr-4">
+                <button 
+                  onClick={() => setActiveTab('workflow')}
+                  className={`h-full px-4 md:px-8 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 transition-all whitespace-nowrap shrink-0
+                    ${activeTab === 'workflow' ? (isDark ? 'border-white text-white' : 'border-blue-600 text-blue-600') : (isDark ? 'border-transparent text-white/20 hover:text-white/50' : 'border-transparent text-slate-400 hover:text-slate-600')}
+                  `}
+                >
+                  System Logs
+                </button>
+                {nodes.map((node: Node<CustomNodeData>) => {
+                  const borderColors: Record<string, string> = { Researcher: isDark ? 'border-purple-500' : 'border-purple-600', Coder: isDark ? 'border-blue-500' : 'border-blue-600', Designer: isDark ? 'border-pink-500' : 'border-pink-600', Architect: isDark ? 'border-emerald-500' : 'border-emerald-600', Security: isDark ? 'border-orange-500' : 'border-orange-600', Builder: isDark ? 'border-indigo-500' : 'border-indigo-600' };
+                  const textColors: Record<string, string> = { Researcher: isDark ? 'text-purple-400' : 'text-purple-600', Coder: isDark ? 'text-blue-400' : 'text-blue-600', Designer: isDark ? 'text-pink-400' : 'text-pink-600', Architect: isDark ? 'text-emerald-400' : 'text-emerald-600', Security: isDark ? 'text-orange-400' : 'text-orange-600', Builder: isDark ? 'text-indigo-400' : 'text-indigo-600' };
+                  return (
+                    <button 
+                      key={node.id} 
+                      onClick={() => setActiveTab(node.id)}
+                      className={`h-full px-4 md:px-8 text-[9px] md:text-[10px] font-bold tracking-[0.3em] uppercase border-b-2 transition-all whitespace-nowrap flex items-center gap-2 md:gap-3 shrink-0
+                        ${activeTab === node.id ? `${borderColors[node.data.role]} ${textColors[node.data.role]}` : (isDark ? 'border-transparent text-white/20 hover:text-white/50' : 'border-transparent text-slate-400 hover:text-slate-600')}
+                      `}
+                    >
+                      {activeTab === node.id && <ChevronRight size={12} className={textColors[node.data.role]} />}
+                      {node.data.label}
+                      {node.data.status === 'running' && <span className={`ml-1 w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? 'bg-white' : 'bg-blue-600'}`} />}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Terminal Collapse / Export Actions */}
+              <div className="flex items-center gap-2 shrink-0">
+                <button onClick={exportPDF} className={`md:hidden flex items-center gap-2 p-2 rounded-lg transition-all border ${isDark ? 'text-white/60 hover:text-white border-white/10 hover:bg-white/5' : 'text-slate-600 hover:text-slate-900 border-slate-300 hover:bg-slate-100 bg-white'}`} title="Export PDF">
+                  <Download size={14} />
+                </button>
+                <button onClick={() => setTerminalCollapsed(!isTerminalCollapsed)} className={`hidden md:block p-2 md:p-2.5 rounded-xl transition-all ${isDark ? 'text-white/30 hover:text-white hover:bg-white/10' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-200'}`} title={isTerminalCollapsed ? "Expand Terminal" : "Collapse Terminal"}>
+                   {isTerminalCollapsed ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
+                </button>
               </div>
             </div>
-          )}
-        </div>
+
+            {/* Terminal Inner Content */}
+            {!isTerminalCollapsed && (
+              <div className={`flex-1 overflow-y-auto p-4 md:p-12 custom-scrollbar w-full max-w-[100vw] ${isDark ? 'bg-gradient-to-b from-[#050505]/50 to-transparent' : 'bg-white'}`}>
+                <div className="max-w-6xl mx-auto w-full">
+                  
+                  {activeTab === 'workflow' ? (
+                    <div className={`font-mono text-[10px] md:text-sm space-y-3 pb-20 ${isDark ? 'opacity-60' : 'opacity-80'}`}>
+                      {logs.map((log, i) => (
+                        <div key={i} className={log.includes('completed') || log.includes('instantiated') ? (isDark ? 'text-blue-400' : 'text-blue-600') : log.includes('Awaiting') || log.includes('purged') ? (isDark ? 'text-white/40' : 'text-slate-400') : (isDark ? 'text-white/80' : 'text-slate-700')}>
+                          {log}
+                        </div>
+                      ))}
+                      {isRunning && <div className={`animate-pulse mt-6 font-bold tracking-widest uppercase text-[10px] flex items-center gap-3 ${isDark ? 'text-white' : 'text-blue-600'}`}><div className={`w-1.5 h-1.5 rounded-full ${isDark ? 'bg-white' : 'bg-blue-600'}`} /> Synchronizing contextual memory array...</div>}
+                    </div>
+                  ) : !activeNodeData?.result ? (
+                    <div className={`h-full flex flex-col items-center justify-center gap-6 py-10 md:py-20 select-none ${isDark ? 'text-white/10' : 'text-slate-300'}`}>
+                      <TerminalSquare size={48} strokeWidth={1} />
+                      <p className="font-mono text-[10px] md:text-xs uppercase tracking-[0.4em] text-center px-4">Awaiting execution payload...</p>
+                    </div>
+                  ) : (
+                    <div className={`animate-in fade-in slide-in-from-bottom-8 duration-1000 w-full ${!isDark ? 'prose-light' : ''}`}>
+                      <MarkdownRenderer content={activeNodeData.result} onCopy={() => showToast("Code Copied!")} />
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </main>
       </div>
 
       {/* SETTINGS MODAL */}
@@ -1003,7 +1015,7 @@ const Workspace = () => {
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
         
-        body { font-family: 'Poppins', sans-serif !important; }
+        body { font-family: 'Poppins', sans-serif !important; overflow-x: hidden; }
         
         @keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -1068,3 +1080,4 @@ export default function Page() {
     </ReactFlowProvider>
   );
 }
+
