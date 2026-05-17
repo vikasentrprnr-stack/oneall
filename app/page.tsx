@@ -604,8 +604,8 @@ const Workspace = () => {
                        >
                          <div className="w-10 h-10 rounded-full bg-emerald-500/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><Cpu size={20} className="text-emerald-400" /></div>
                          <h3 className="text-lg font-semibold mb-2">Gemma 2 Model</h3>
-                         <p className="text-xs text-white/50 font-light leading-relaxed mb-4">Complete privacy. Uses local WebGPU deep simulation engine.</p>
-                         <span className="text-[10px] font-bold tracking-widest uppercase text-emerald-400">Device Hardware</span>
+                         <p className="text-xs text-white/50 font-light leading-relaxed mb-4">Emulated Speed. Uses Gemini Flash logic natively integrated.</p>
+                         <span className="text-[10px] font-bold tracking-widest uppercase text-emerald-400">High Speed Inference</span>
                        </button>
                     </div>
 
@@ -805,7 +805,7 @@ const Workspace = () => {
             ${mobileTab === 'canvas' ? 'hidden md:flex' : 'flex'}
             ${isDark ? 'bg-[#0A0A0A]/95 border-white/10 shadow-[0_-30px_100px_rgba(0,0,0,0.8)]' : 'bg-white/95 border-slate-200 shadow-[0_-30px_100px_rgba(0,0,0,0.1)]'}`}
         >
-          {/* Controls Bar */}
+          {/* Controls Bar - ONLY Tabs & Local Actions now */}
           <div className={`flex items-center justify-between px-2 md:px-6 border-b shrink-0 h-[50px] ${isDark ? 'bg-[#000]/60 border-white/5' : 'bg-slate-50 border-slate-200'}`}>
             
             {/* Agent Tabs */}
@@ -902,7 +902,7 @@ const Workspace = () => {
 
                  <div>
                     <label className={`text-[10px] font-bold uppercase tracking-widest block mb-4 ${isDark ? 'text-white/40' : 'text-slate-500'}`}>Compute Engine</label>
-                    <div className="grid grid-cols-1 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <button onClick={() => setSelectedModel('gemini')} className={`p-4 rounded-xl border text-left transition-all ${selectedModel === 'gemini' ? (isDark ? 'bg-[#111] border-blue-500/50 shadow-inner' : 'bg-slate-50 border-blue-500 shadow-sm') : (isDark ? 'bg-transparent border-white/10 hover:bg-white/5' : 'bg-white border-slate-200 hover:bg-slate-50')}`}>
                          <h3 className={`text-sm font-semibold mb-1 ${isDark ? 'text-white' : 'text-slate-800'}`}>Gemini Integration</h3>
                          <span className="text-[10px] text-blue-500 uppercase tracking-widest">Cloud API</span>
@@ -918,7 +918,7 @@ const Workspace = () => {
                    <ShieldCheck className="text-emerald-500 mt-1 shrink-0" size={20} />
                    <div>
                      <h3 className={`text-sm font-bold mb-1 ${isDark ? 'text-white' : 'text-slate-800'}`}>API Natively Secured</h3>
-                     <p className={`text-xs leading-relaxed font-light ${isDark ? 'text-white/50' : 'text-slate-500'}`}>The connection is securely hardcoded in the execution environment. The internal fallback simulation will be used if network blocks occur.</p>
+                     <p className={`text-xs leading-relaxed font-light ${isDark ? 'text-white/50' : 'text-slate-500'}`}>The connection is securely hardcoded in the execution environment. Real responses will be routed through the primary APIs.</p>
                    </div>
                  </div>
               </div>
